@@ -1,0 +1,94 @@
+@startuml
+!define table(x) entity x
+
+table(Users) {
+  * user_id : ObjectId
+  --
+  name : string
+  email : string
+  phone : string
+  role : string
+  created_at : datetime
+}
+
+table(Channels) {
+  * channel_id : ObjectId
+  --
+  type : string
+  identifier : string
+  config : json
+}
+
+table(Messages) {
+  * message_id : ObjectId
+  --
+  channel_id : ObjectId
+  user_id : ObjectId
+  content : text
+  direction : enum {inbound,outbound}
+  status : string
+  metadata : json
+  created_at : datetime
+}
+
+table(Inventory) {
+  * sku : string
+  --
+  name : string
+  description : text
+  quantity : int
+  location : string
+  price : decimal
+  metadata : json
+  updated_at : datetime
+}
+
+table(Orders) {
+  * order_id : ObjectId
+  --
+  user_id : ObjectId
+  items : json
+  total : decimal
+  status : string
+  created_at : datetime
+  updated_at : datetime
+}
+
+table(Financials) {
+  * tx_id : ObjectId
+  --
+  order_id : ObjectId
+  type : string
+  amount : decimal
+  currency : string
+  created_at : datetime
+}
+
+table(Reports) {
+  * report_id : ObjectId
+  --
+  type : string
+  payload : json
+  generated_at : datetime
+}
+
+table(Logs) {
+  * log_id : ObjectId
+  --
+  level : string
+  component : string
+  message : text
+  context : json
+  created_at : datetime
+}
+
+Users ||--o{ Orders : places
+Users ||--o{ Messages : sends
+Channels ||--o{ Messages : contains
+Orders ||--o{ Financials : produces
+Orders }o--|| Inventory : updates
+Inventory ||--o{ Messages : notifies
+Reports o--|| Orders : based_on
+Logs o--|| Messages : related_to
+
+@enduml

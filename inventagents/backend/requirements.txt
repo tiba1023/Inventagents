@@ -1,0 +1,8 @@
+fastapi==0.105.0
+uvicorn==0.22.0
+pymongo==4.4.0
+pytest==7.4.0
+requests
+dnspython
+httpx==0.23.3
+

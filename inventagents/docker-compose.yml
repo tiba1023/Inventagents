@@ -1,0 +1,28 @@
+version: "3.9"
+
+services:
+  # (opcional) comentar o eliminar el servicio local mongo si usas Atlas
+  # mongo:
+  #   image: mongo:6
+  #   ...
+
+  backend:
+    build: ./backend
+    container_name: inventagents_api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - MONGO_URL=${MONGO_URL}
+    volumes:
+      - ./backend:/app
+
+  backup:
+    build: ./backup
+    container_name: inventagents_backup
+    restart: "no"
+    environment:
+      - MONGO_URL=${MONGO_URL}
+      - BACKUP_DIR=/backup
+    volumes:
+      - ./backups:/backup
